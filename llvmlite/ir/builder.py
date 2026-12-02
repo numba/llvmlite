@@ -741,10 +741,11 @@ class IRBuilder(object):
     # Memory APIs
     #
 
-    def alloca(self, typ, size=None, name=''):
+    def alloca(self, typ, size=None, name='', align=None, addrspace=0):
         """
-        Stack-allocate a slot for *size* elements of the given type.
-        (default one element)
+        Stack-allocate a slot for *size* elements of the given type
+        (default one element), with optional guaranteed *align* and
+        address space *addrspace*.
         """
         if size is None:
             pass
@@ -755,7 +756,9 @@ class IRBuilder(object):
             # assume to be a Python integer.
             size = values.Constant(types.IntType(32), size)
 
-        al = instructions.AllocaInstr(self.block, typ, size, name)
+        al = instructions.AllocaInstr(
+            self.block, typ, size, name, align=align, addrspace=addrspace
+        )
         self._insert(al)
         return al
 

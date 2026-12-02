@@ -529,12 +529,37 @@ class StoreAtomicInstr(Instruction):
 
 
 class AllocaInstr(Instruction):
-    def __init__(self, parent, typ, count, name):
+    def __init__(self, parent, typ, count, name, align=None, addrspace=0):
+        if isinstance(addrspace, bool) or not isinstance(addrspace, int):
+            raise TypeError("addrspace must be an integer")
+        if addrspace < 0:
+            raise ValueError("addrspace must be a non-negative integer")
         operands = [count] if count else ()
-        super(AllocaInstr, self).__init__(parent, typ.as_pointer(), "alloca",
-                                          operands, name)
+        super(AllocaInstr, self).__init__(
+            parent, typ.as_pointer(addrspace=addrspace), "alloca",
+            operands, name,
+        )
         self.allocated_type = typ
-        self.align = None
+        self._align = None
+        self.align = align
+
+    @property
+    def align(self):
+        return self._align
+
+    @align.setter
+    def align(self, value):
+        if value is not None:
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError("align must be an integer or None")
+            if value <= 0 or (value & (value - 1)) != 0:
+                raise ValueError("align must be a positive power of two")
+        self._align = value
+        self._clear_string_cache()
+
+    @property
+    def addrspace(self):
+        return self.type.addrspace
 
     def descr(self, buf):
         buf.append("{0} {1}".format(self.opname, self.allocated_type))
@@ -543,6 +568,8 @@ class AllocaInstr(Instruction):
             buf.append(", {0} {1}".format(op.type, op.get_reference()))
         if self.align is not None:
             buf.append(", align {0}".format(self.align))
+        if self.addrspace != 0:
+            buf.append(", addrspace({0:d})".format(self.addrspace))
         if self.metadata:
             buf.append(self._stringify_metadata(leading_comma=True))
 
