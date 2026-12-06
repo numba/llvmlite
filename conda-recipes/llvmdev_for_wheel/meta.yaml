@@ -1,8 +1,8 @@
 # This file is a copy of ../llvmdev/meta.yaml with minor changes for wheel # building
-{% set shortversion = "22.1" %}
-{% set version = "22.1.0" %}
-{% set sha256_llvm = "25d2e2adc4356d758405dd885fcfd6447bce82a90eb78b6b87ce0934bd077173" %}
-{% set build_number = "2" %}
+{% set shortversion = "23.1" %}
+{% set version = "23.1.7" %}
+{% set sha256_llvm = "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c" %}
+{% set build_number = "0" %}
 
 package:
   name: llvmdev
@@ -12,8 +12,6 @@ source:
   - url: https://github.com/llvm/llvm-project/releases/download/llvmorg-{{ version.replace(".rc", "-rc") }}/llvm-project-{{ version.replace(".rc", "rc") }}.src.tar.xz
     sha256: {{ sha256_llvm }}
     patches:
-    # Drop on LLVM upgrade that carries PR #204347 (LLVM 23)
-    - ../llvm22-aarch64-windows-target-detection.patch
     - ../llvm22-aarch64-oryon-sched-model.patch
     # - ../llvm15-clear-gotoffsetmap.patch
     # - ../llvm15-remove-use-of-clonefile.patch
