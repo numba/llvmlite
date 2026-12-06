@@ -18,8 +18,9 @@ Initialization of LLVM core is now automatic, and ``llvm.binding.initialize()``
 will raise a ``RuntimeError`` with a suitable message.
 LLVM 20 included many behavior changes that may break user code
 or expectations. This hard error warns users of such potential breakage.
-See :ref:`llvm20` for details on the LLVM 20 upgrade (llvmlite 0.45--0.47)
-and :ref:`llvm22` for the LLVM 22 upgrade (llvmlite 0.48+).
+See :ref:`llvm20` for details on the LLVM 20 upgrade (llvmlite 0.45--0.47),
+:ref:`llvm22` for the LLVM 22 upgrade (llvmlite 0.48--0.51) and :ref:`llvm23`
+for the LLVM 23 upgrade (llvmlite 0.52+).
 
 Reason for deprecation
 ----------------------
