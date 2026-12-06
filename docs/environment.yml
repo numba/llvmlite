@@ -6,7 +6,7 @@ dependencies:
   - python
   # pip for installing llvmlite itself
   - pip
-  - llvmdev=22
+  - llvmdev=23
   - cmake
   - make
   - docutils==0.16

@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FALLBACK_LLVMDEV_VERSION: "22"
+  FALLBACK_LLVMDEV_VERSION: "23"
   CONDA_CHANNEL_NUMBA: numba/label/llvm_wheel
   UPLOAD_PYTHON_VERSION: "3.12"
   ARTIFACT_RETENTION_DAYS: 7

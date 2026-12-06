@@ -27,7 +27,7 @@ permissions:
   contents: read
 
 env:
-  FALLBACK_LLVMDEV_VERSION: "22"
+  FALLBACK_LLVMDEV_VERSION: "23"
   # win-arm64 channel currently provides Python 3.14 for builds.
   BUILD_PYTHON_VERSION: "3.14"
   ARTIFACT_RETENTION_DAYS: 7
