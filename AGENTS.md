@@ -1,4 +1,4 @@
-AGENTS.md file for Numba
+AGENTS.md file for llvmlite
 ------------------------
 
 1) Numba has an AI tools policy. Make sure you read and comply with this and
