@@ -1,5 +1,5 @@
 AGENTS.md file for llvmlite
-------------------------
+---------------------------
 
 1) llvmlite adopts Numba's AI tools policy. Make sure you read and comply with
    this and also inform your user that such a policy exists.  Importantly, any
