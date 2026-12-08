@@ -48,7 +48,7 @@ Please review the following before requesting review:
   outside what the reviewer requested)---it forces re-review of already
   reviewed code.
 - Please do NOT rebase/force-push/rewrite history on this branch after review
-  has begun — it destroys reviewer comment context. Resolve conflicts by
+  has begun---it destroys reviewer comment context. Resolve conflicts by
   merging main into your branch instead.
 
 Many thanks in advance for your cooperation!
