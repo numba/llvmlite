@@ -1,6 +1,6 @@
 <!--
 
-Thanks for wanting to contribute to Numba :)
+Thanks for wanting to contribute to llvmlite :)
 
 First, if you need some help or want to chat to the core developers, please
 post to the Numba forum https://numba.discourse.group/.
