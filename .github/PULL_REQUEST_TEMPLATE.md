@@ -35,7 +35,6 @@ contain substantial amounts of tool-generated content.
 - I have read Numba's [AI tool use policy](https://numba.readthedocs.io/en/stable/reference/ai_tools_policy.html)
 - AI usage disclosure: <!-- mention: YES / NO; if YES, explain -->
 
-
 ## Other Notes
 
 <!--
@@ -54,4 +53,3 @@ Please review the following before requesting review:
 
 Many thanks in advance for your cooperation!
 -->
-
