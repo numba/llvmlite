@@ -465,11 +465,14 @@ Vector operations
 Memory
 -------
 
-* .. method:: IRBuilder.alloca(typ, size=None, name='')
+* .. method:: IRBuilder.alloca(typ, size=None, name='', align=None, addrspace=0)
 
      Statically allocate a stack slot for *size* values of type
      *typ*. If *size* is not given, a stack slot for 1 value is
-     allocated.
+     allocated. If *align* is passed, it must be a positive power-of-two
+     Python integer specifying the guaranteed alignment. If *addrspace*
+     is passed, it must be a non-negative integer specifying the address
+     space of the allocation.
 
 * .. method:: IRBuilder.load(ptr, name='', align=None)
 

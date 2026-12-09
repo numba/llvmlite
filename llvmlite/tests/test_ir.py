@@ -1251,6 +1251,110 @@ my_block:
                     store i32 5, i32* null
                 """)
 
+    def test_alloca_align_and_addrspace(self):
+        mod = self.module()
+        fnty = ir.FunctionType(ir.VoidType(), [int32])
+        fn = ir.Function(mod, fnty, name='alloca_fn')
+        block = fn.append_basic_block(name='entry')
+        builder = ir.IRBuilder(block)
+        n = fn.args[0]
+
+        a = builder.alloca(int32, name='a', align=8)
+        b = builder.alloca(int32, size=4, name='b', align=16)
+        c = builder.alloca(dbl, size=n, name='c', addrspace=5)
+        d = builder.alloca(int32, size=n, name='d', align=16, addrspace=5)
+        e = builder.alloca(int32, name='e', align=4, addrspace=0)
+        md = mod.add_metadata([ir.MetaDataString(mod, "bar")])
+        d.set_metadata("foo", md)
+
+        self.assertEqual(a.align, 8)
+        self.assertEqual(a.addrspace, 0)
+        self.assertEqual(b.align, 16)
+        self.assertIsNone(c.align)
+        self.assertEqual(c.addrspace, 5)
+        self.assertEqual(c.type, ir.PointerType(dbl, addrspace=5))
+        self.assertEqual(d.align, 16)
+        self.assertEqual(d.addrspace, 5)
+        self.assertEqual(d.type, ir.PointerType(int32, addrspace=5))
+        self.assertEqual(e.align, 4)
+        self.assertEqual(e.addrspace, 0)
+
+        builder.store(ir.Constant(int32, 1), d, align=16)
+        v = builder.load(d, name='v', align=16)
+        self.assertEqual(v.type, int32)
+        p = builder.gep(d, [ir.Constant(int32, 0)], name='p')
+        self.assertEqual(p.type, ir.PointerType(int32, addrspace=5))
+        builder.ret_void()
+
+        if not ir_layer_typed_pointers_enabled:
+            self.check_block(block, """\
+                entry:
+                    %"a" = alloca i32, align 8
+                    %"b" = alloca i32, i32 4, align 16
+                    %"c" = alloca double, i32 %".1", addrspace(5)
+                    %"d" = alloca i32, i32 %".1", align 16, addrspace(5), !foo !0
+                    %"e" = alloca i32, align 4
+                    store i32 1, ptr addrspace(5) %"d", align 16
+                    %"v" = load i32, ptr addrspace(5) %"d", align 16
+                    %"p" = getelementptr i32, ptr addrspace(5) %"d", i32 0
+                    ret void
+                """)  # noqa E501
+            llvm.parse_assembly(str(mod)).verify()
+        else:
+            self.check_block(block, """\
+                entry:
+                    %"a" = alloca i32, align 8
+                    %"b" = alloca i32, i32 4, align 16
+                    %"c" = alloca double, i32 %".1", addrspace(5)
+                    %"d" = alloca i32, i32 %".1", align 16, addrspace(5), !foo !0
+                    %"e" = alloca i32, align 4
+                    store i32 1, i32 addrspace(5)* %"d", align 16
+                    %"v" = load i32, i32 addrspace(5)* %"d", align 16
+                    %"p" = getelementptr i32, i32 addrspace(5)* %"d", i32 0
+                    ret void
+                """)  # noqa E501
+
+        self.assert_pickle_correctly(fn)
+
+        # Updating align after stringification invalidates the string cache
+        self.assertIn("align 4", str(e))
+        e.align = 32
+        self.assertIn("align 32", str(e))
+        e.align = None
+        self.assertNotIn("align", str(e))
+
+    def test_alloca_invalid_args(self):
+        block = self.block(name='my_block')
+        builder = ir.IRBuilder(block)
+        slot = builder.alloca(int32, name='slot')
+
+        for bad_align in ('8', 8.0, True, False, [8]):
+            with self.subTest(bad_align=bad_align):
+                with self.assertRaises(TypeError):
+                    builder.alloca(int32, align=bad_align)
+                with self.assertRaises(TypeError):
+                    slot.align = bad_align
+
+        for bad_align in (0, -4, 3, 6, 12):
+            with self.subTest(bad_align=bad_align):
+                with self.assertRaises(ValueError):
+                    builder.alloca(int32, align=bad_align)
+                with self.assertRaises(ValueError):
+                    slot.align = bad_align
+
+        for bad_as in ('5', 5.0, True, False, None):
+            with self.subTest(bad_addrspace=bad_as):
+                with self.assertRaises(TypeError):
+                    builder.alloca(int32, addrspace=bad_as)
+
+        for bad_as in (-1, -10):
+            with self.subTest(bad_addrspace=bad_as):
+                with self.assertRaises(ValueError):
+                    builder.alloca(int32, addrspace=bad_as)
+
+        with self.assertRaises(AttributeError):
+            slot.addrspace = 1
+
     def test_gep(self):
         block = self.block(name='my_block')
         builder = ir.IRBuilder(block)
