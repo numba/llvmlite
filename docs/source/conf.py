@@ -301,7 +301,7 @@ texinfo_documents = [
 # Example configuration for intersphinx: refer to the Python standard library.
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3', None),
-    'llvm': ('https://releases.llvm.org/22.1.0/docs', None),
+    'llvm': ('https://releases.llvm.org/23.1.0/docs', None),
     }
 
 nitpicky = True

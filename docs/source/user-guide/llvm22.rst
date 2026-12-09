@@ -4,6 +4,8 @@
 LLVM 22 (llvmlite 0.48+)
 ========================
 
+.. note:: llvmlite 0.52.0 and later use LLVM 23; see :ref:`llvm23`.
+
 As of version 0.48 llvmlite supports LLVM 22. This release upgrades the LLVM
 toolchain from LLVM 20 (llvmlite 0.45--0.47). The CMake-based build system,
 static linking defaults, and packaging layout introduced in :ref:`llvm20` are

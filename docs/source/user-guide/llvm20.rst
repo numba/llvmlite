@@ -4,7 +4,8 @@
 LLVM 20 (llvmlite 0.45+)
 ========================
 
-.. note:: llvmlite 0.48.0 and later use LLVM 22; see :ref:`llvm22`.
+.. note:: llvmlite 0.48--0.51 use LLVM 22 and llvmlite 0.52.0 and later use
+          LLVM 23; see :ref:`llvm22` and :ref:`llvm23`.
 
 As of version 0.45 llvmlite supports LLVM 20. The build system has been updated
 to use solely CMake, with added granularity about what is being consumed in

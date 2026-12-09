@@ -261,7 +261,7 @@ the target platform and required numerical behavior.
    This restores Intel SVML support via ``vector_library="svml"``, but is
    limited to LLVM's upstream mappings (``TLI_DEFINE_SVML_VECFUNCS`` in
    `VecFuncs.def
-   <https://github.com/llvm/llvm-project/blob/release/22.x/llvm/include/llvm/Analysis/VecFuncs.def>`_).
+   <https://github.com/llvm/llvm-project/blob/release/23.x/llvm/include/llvm/Analysis/VecFuncs.def>`_).
 
 
 .. _optimizing-for-size:

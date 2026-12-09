@@ -8,5 +8,6 @@ User guide
    ir/index
    binding/index
    deprecation.rst
+   llvm23.rst
    llvm22.rst
    llvm20.rst

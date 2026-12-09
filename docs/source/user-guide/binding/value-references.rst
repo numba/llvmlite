@@ -75,6 +75,7 @@ Enumerations
    * .. data:: constant_data_array
    * .. data:: constant_data_vector
    * .. data:: constant_int
+   * .. data:: constant_byte
    * .. data:: constant_fp
    * .. data:: constant_pointer_null
    * .. data:: constant_token_none
